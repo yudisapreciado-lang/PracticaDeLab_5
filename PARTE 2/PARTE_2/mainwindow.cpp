@@ -107,21 +107,21 @@ void MainWindow::construirEscenario() {
     // Borde del escenario
     escena->addRect(0, 0, anchoEscena, altoEscena, QPen(Qt::black, 3), QBrush(QColor(248, 250, 252)));
 
-    // Plataformas y cañones (Izquierda y Derecha como en la Figura 2)
+    // Plataformas y cañones
     escena->addRect(0, 240, 55, 12, QPen(Qt::black), QBrush(Qt::darkGray));
     escena->addEllipse(15, 215, 26, 26, QPen(Qt::black), QBrush(QColor(30, 64, 175)));
 
     escena->addRect(anchoEscena - 55, 240, 55, 12, QPen(Qt::black), QBrush(Qt::darkGray));
     escena->addEllipse(anchoEscena - 41, 215, 26, 26, QPen(Qt::black), QBrush(QColor(4, 120, 87)));
 
-    // Parámetros de física para los bloques: coefRestitucion = 0.65, factorDanio = 0.045
+    // Parámetros de física para los bloques
     double e = 0.65;
     double k = 0.045;
     QColor colorColumna(253, 230, 138);
     QColor colorTecho(226, 232, 240);
 
     // --- FORTALEZA JUGADOR 1 (Izquierda) ---
-    // Columnas laterales (200) y techo (100)
+    // Columnas laterales
     bloques.push_back(new Bloque(1, 60, 350, 55, 170, 200.0, e, k, colorColumna));
     bloques.push_back(new Bloque(1, 225, 350, 55, 170, 200.0, e, k, colorColumna));
     bloques.push_back(new Bloque(1, 60, 295, 220, 55, 100.0, e, k, colorTecho));
@@ -162,9 +162,8 @@ void MainWindow::onDispararClicked() {
         xInicio = 45.0;
         yInicio = 220.0;
         vx = v0 * std::cos(anguloRad);
-        vy = -v0 * std::sin(anguloRad); // Negativo porque Y crece hacia abajo en Qt
+        vy = -v0 * std::sin(anguloRad);
     } else {
-        // Dispara desde el cañón derecho hacia la izquierda
         xInicio = anchoEscena - 45.0;
         yInicio = 220.0;
         vx = -v0 * std::cos(anguloRad);
@@ -201,7 +200,6 @@ void MainWindow::actualizarFisica() {
     verificarColisionesBloques();
     verificarColisionRivales();
 
-    // Si ya rebotó demasiadas veces o perdió casi toda su velocidad, termina el turno
     if (disparoEnCurso && !juegoTerminado) {
         if (rebotesProyectil >= 6 || (proyectilActivo->getY() >= altoEscena - proyectilActivo->getRadio() - 1.0 && proyectilActivo->getRapidez() < 45.0)) {
             finalizarDisparo();

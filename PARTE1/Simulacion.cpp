@@ -30,26 +30,21 @@ void Simulacion::ejecutar(double tiempoTotal, const std::string& nombreArchivo) 
     // Encabezado explicativo en el archivo
     archivoSalida << "# Formato POS: POS,tiempo,id,x,y,vx,vy,masa,radio\n";
     archivoSalida << "# Formato COL: COL,tiempo,tipo,detalle\n";
-
-    // Guardamos el estado inicial (t = 0)
     registrarEstado();
 
     while (tiempoActual < tiempoTotal) {
         tiempoActual += dt;
 
-        // 1. Mover todas las partículas activas
         for (auto& p : particulas) {
             if (p.isActiva()) {
                 p.mover(dt);
             }
         }
 
-        // 2. Verificar los 3 tipos de colisiones
         verificarColisionesParedes();
         verificarColisionesObstaculos();
         verificarColisionesParticulas();
 
-        // 3. Guardar posiciones actuales en el archivo
         registrarEstado();
     }
 

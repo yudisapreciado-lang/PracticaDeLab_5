@@ -5,7 +5,7 @@ import matplotlib.patches as patches
 
 carpeta_actual = os.path.dirname(os.path.abspath(__file__))
 
-# Busca resultados_simulacion.txt en la carpeta actual o dentro de build
+
 candidatos = [os.path.join(carpeta_actual, "resultados_simulacion.txt")] + \
              glob.glob(os.path.join(carpeta_actual, "build", "**", "resultados_simulacion.txt"), recursive=True)
 

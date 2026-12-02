@@ -11,7 +11,6 @@ Proyectil::Proyectil(double x, double y, double vx, double vy, double masa, doub
 
 void Proyectil::mover(double dt, double gravedad) {
     if (!activo) return;
-    // En Qt el eje Y apunta hacia abajo, por lo que la gravedad suma en Y
     vy += gravedad * dt;
     x += vx * dt;
     y += vy * dt;

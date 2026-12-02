@@ -24,7 +24,7 @@ private:
     double anchoEscena;
     double altoEscena;
 
-    // Controles de interfaz (HUD)
+    // Controles de interfaz
     QLabel* lblTurno;
     QLabel* lblEstado;
     QDoubleSpinBox* spinAngulo;
@@ -36,10 +36,10 @@ private:
     QTimer* timer;
     double dt;
     double gravedad;
-    int turnoActual;         // 1 = Jugador Izquierda, 2 = Jugador Derecha
+    int turnoActual;
     bool disparoEnCurso;
     bool juegoTerminado;
-    int rebotesProyectil;    // Limita rebotes eternos para pasar de turno
+    int rebotesProyectil;
 
     Proyectil* proyectilActivo;
     std::vector<Bloque*> bloques;
